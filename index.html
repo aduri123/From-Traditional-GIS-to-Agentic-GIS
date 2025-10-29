@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>From Traditional GIS → LLM Agent → Agentic (Thinking) GIS</title>
+  <style>
+    :root{
+      --bg:#ffffff;--fg:#0f172a;--muted:#475569;--primary:#2563eb;--accent:#7c3aed;--ok:#16a34a;--warn:#f59e0b;--fail:#ef4444;
+      --card:#f8fafc;--line:#e2e8f0
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+    .wrap{max-width:1100px;margin:auto;padding:18px 20px}
+    h1{font-size:28px;margin:6px 0 8px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{display:inline-block;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;color:var(--muted)}
+    .tab.active{background:linear-gradient(90deg,var(--primary),var(--accent));color:white;border-color:transparent}
+    main{padding:22px 20px}
+    .panel{display:none}
+    .panel.active{display:block}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    .note{color:var(--muted);font-size:14px;margin-top:8px}
+    .caption{margin-top:12px;color:var(--muted)}
+    @media(min-width:900px){
+      h1{font-size:32px}
+      .grid{grid-template-columns:1.2fr .8fr}
+    }
+    .presenter{position:fixed;bottom:14px;right:14px;background:var(--fg);color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:700;opacity:.1}
+    .presenter:hover{opacity:.9}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>From Traditional GIS → LLM Agent → Agentic (Thinking) GIS</h1>
+      <div class="tabs" role="tablist">
+        <a class="tab" href="#t1" data-tab="t1" role="tab" aria-selected="false">1. Traditional GIS</a>
+        <a class="tab" href="#t2" data-tab="t2" role="tab" aria-selected="true">2. LLM Agent (Bridge)</a>
+        <a class="tab" href="#t3" data-tab="t3" role="tab" aria-selected="false">3. Agentic GIS (SPAR)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="t1" class="panel" aria-labelledby="Traditional GIS">
+      <div class="grid">
+        <div class="card">
+          <svg viewBox="0 0 800 420" width="100%" height="auto" aria-label="Traditional GIS illustration">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="40" width="520" height="320" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="70" y="80" width="460" height="60" rx="10" fill="#e2e8f0"/>
+            <rect x="70" y="150" width="460" height="60" rx="10" fill="#dbeafe"/>
+            <rect x="70" y="220" width="460" height="60" rx="10" fill="#ede9fe"/>
+            <text x="90" y="118" font-size="18" fill="#334155">Parcels</text>
+            <text x="90" y="188" font-size="18" fill="#334155">Zoning</text>
+            <text x="90" y="258" font-size="18" fill="#334155">Buildings</text>
+            <rect x="590" y="60" width="170" height="120" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="605" y="90" font-size="16" fill="#334155" font-weight="700">Toolbox</text>
+            <circle cx="620" cy="120" r="16" fill="url(#g1)"/>
+            <rect x="645" y="108" width="95" height="10" rx="6" fill="#e2e8f0"/>
+            <rect x="645" y="126" width="75" height="10" rx="6" fill="#e2e8f0"/>
+            <rect x="590" y="210" width="170" height="120" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="605" y="238" font-size="16" fill="#334155" font-weight="700">Fixed workflow</text>
+            <path d="M640 270 a18 18 0 1 0 0.01 0" fill="#94a3b8"/>
+            <rect x="630" y="290" width="60" height="10" rx="5" fill="#94a3b8"/>
+            <rect x="620" y="305" width="80" height="8" rx="5" fill="#cbd5e1"/>
+            <text x="40" y="390" font-size="16" fill="#64748b">Rule-based GIS — runs predefined tools and models on map layers.</text>
+          </svg>
+        </div>
+        <div class="card">
+          <h2>Traditional GIS (Before)</h2>
+          <ul>
+            <li>Manual steps and fixed ModelBuilder scripts</li>
+            <li>Great at spatial analysis, <strong>not</strong> at understanding policies</li>
+            <li>No memory or reasoning — executes commands</li>
+          </ul>
+          <p class="note">Presenter line: <em>“This is powerful, but it doesn’t <strong>think</strong>.”</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="t2" class="panel" aria-labelledby="LLM Agent">
+      <div class="grid">
+        <div class="card">
+          <svg viewBox="0 0 800 420" width="100%" height="auto" aria-label="LLM Agent bridge illustration">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <rect x="440" y="50" width="320" height="260" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="465" y="80" width="270" height="40" rx="10" fill="#dbeafe"/>
+            <rect x="465" y="130" width="270" height="40" rx="10" fill="#ede9fe"/>
+            <text x="480" y="106" font-size="16" fill="#334155">Parcel 129B</text>
+            <text x="480" y="156" font-size="16" fill="#334155">Zone B1</text>
+            <circle cx="180" cy="160" r="60" fill="url(#g2)"/>
+            <text x="140" y="166" font-size="18" fill="#ffffff" font-weight="700">LLM</text>
+            <rect x="80" y="255" width="70" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <rect x="160" y="255" width="70" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <rect x="240" y="255" width="70" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="95" y="308" font-size="12" fill="#64748b">By-law</text>
+            <text x="178" y="308" font-size="12" fill="#64748b">PDF</text>
+            <text x="260" y="308" font-size="12" fill="#64748b">Rules</text>
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto">
+                <path d="M0,0 L10,3 L0,6 Z" fill="#7c3aed"/>
+              </marker>
+            </defs>
+            <path d="M240 160 H410" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+            <path d="M180 220 V245" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+            <text x="40" y="390" font-size="16" fill="#64748b">LLM Agent reads policy docs, understands the question, and decides what to check on the map.</text>
+          </svg>
+        </div>
+        <div class="card">
+          <h2>LLM Agent (Bridge)</h2>
+          <ul>
+            <li>Understands zoning text (PDF/Word) and user intent</li>
+            <li>Plans the steps (e.g., which layers/tools to call)</li>
+            <li>Speaks back in simple language with citations</li>
+          </ul>
+          <p class="note">Presenter line: <em>“This adds a reasoning layer on top of our GIS.”</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="t3" class="panel" aria-labelledby="Agentic GIS">
+      <div class="grid">
+        <div class="card">
+          <svg viewBox="0 0 800 420" width="100%" height="auto" aria-label="Agentic GIS SPAR illustration">
+            <defs>
+              <linearGradient id="g3" x1="0" x2="1">
+                <stop offset="0%" stop-color="#2563eb"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle cx="290" cy="200" r="120" fill="none" stroke="url(#g3)" stroke-width="10"/>
+            <circle cx="290" cy="80" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <text x="272" y="85" font-size="14" fill="#334155">Sense</text>
+            <circle cx="410" cy="200" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <text x="396" y="205" font-size="14" fill="#334155">Plan</text>
+            <circle cx="290" cy="320" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <text x="276" y="325" font-size="14" fill="#334155">Act</text>
+            <circle cx="170" cy="200" r="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <text x="156" y="205" font-size="14" fill="#334155">Reflect</text>
+            <defs>
+              <marker id="arrow2" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto">
+                <path d="M0,0 L10,3 L0,6 Z" fill="#2563eb"/>
+              </marker>
+            </defs>
+            <path d="M300 108 C360 130, 400 160, 410 172" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+            <path d="M382 214 C350 260, 320 295, 305 300" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+            <path d="M275 300 C240 270, 205 235, 198 220" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+            <path d="M180 190 C210 150, 250 115, 270 102" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+            <rect x="500" y="60" width="260" height="280" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="520" y="90" font-size="16" fill="#334155" font-weight="700">Agentic Tools</text>
+            <rect x="520" y="110" width="220" height="40" rx="10" fill="#dbeafe"/>
+            <text x="535" y="135" font-size="14" fill="#1e293b">ArcGIS Feature Services</text>
+            <rect x="520" y="160" width="220" height="40" rx="10" fill="#ede9fe"/>
+            <text x="535" y="185" font-size="14" fill="#1e293b">Knowledge Graph (ArcGIS)</text>
+            <rect x="520" y="210" width="220" height="40" rx="10" fill="#e2e8f0"/>
+            <text x="535" y="235" font-size="14" fill="#1e293b">RAG (policy docs & bylaws)</text>
+            <rect x="520" y="260" width="220" height="40" rx="10" fill="#f1f5f9"/>
+            <text x="535" y="285" font-size="14" fill="#1e293b">Audit & Reports (EN/AR)</text>
+            <text x="40" y="390" font-size="16" fill="#64748b">Agentic GIS — a SPAR loop that reasons over maps and policies, acts via ArcGIS, and learns from results.</text>
+          </svg>
+        </div>
+        <div class="card">
+          <h2>Agentic (Thinking) GIS</h2>
+          <ul>
+            <li><strong>SPAR:</strong> Sense → Plan → Act → Reflect</li>
+            <li>Uses ArcGIS tools with policy reasoning (RAG + Knowledge Graph)</li>
+            <li>Produces explainable, bilingual outputs (EN/AR)</li>
+          </ul>
+          <p class="note">Presenter line: <em>“Now the system <strong>reasons</strong>, not just runs tools.”</em></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="caption">Aduri Sreenivas (MicroCenter Gulf)</p>
+  </main>
+
+  <button class="presenter" title="Keyboard: ← → to switch">⟷</button>
+
+  <script>
+    const tabs=[...document.querySelectorAll('.tab')];
+    const panels=[...document.querySelectorAll('.panel')];
+    function activate(id){
+      tabs.forEach(t=>{
+        const on = t.dataset.tab===id;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on? 'true':'false');
+      });
+      panels.forEach(p=>p.classList.toggle('active',p.id===id));
+      if(location.hash !== '#'+id){ location.hash = id; }
+    }
+    // Click: allow native anchors but sync UI
+    tabs.forEach(t=>t.addEventListener('click',()=>activate(t.dataset.tab)));
+    // Hash navigation (works when clicking hyperlinks or opening a link like index.html#t3)
+    window.addEventListener('hashchange',()=>{
+      const id = (location.hash||'#t2').slice(1);
+      if(document.getElementById(id)) activate(id);
+    });
+    // Default open to LLM Agent (t2) unless a hash is present
+    const start = (location.hash||'#t2').slice(1);
+    activate(start);
+    // Keyboard navigation
+    const order=['t1','t2','t3'];
+    window.addEventListener('keydown',e=>{
+      const current = tabs.findIndex(t=>t.classList.contains('active'));
+      if(e.key==='ArrowRight'){ const i=Math.min(current+1,order.length-1); activate(order[i]); }
+      if(e.key==='ArrowLeft'){ const i=Math.max(current-1,0); activate(order[i]); }
+    });
+  </script>
+</body>
+</html>
